@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires the DSers MCP server (https://ai.dsers.com/mcp/hermes) and a DSers plan that includes MCP Connection. AI Mapping uses AI Credits."
 metadata:
   author: DSers
-  version: "0.1.3"
+  version: "0.1.4"
 ---
 
 # Supplier mapping

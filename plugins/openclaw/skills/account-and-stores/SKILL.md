@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires the DSers MCP server (https://ai.dsers.com/mcp/openclaw) and a DSers plan that includes MCP Connection."
 metadata:
   author: DSers
-  version: "0.1.6"
+  version: "0.1.7"
 ---
 
 # Account and stores
@@ -93,7 +93,7 @@ Flag anything that needs action, most urgent first: a store that is not availabl
 
 ### "Where do I do X in DSers?"
 
-When no DSers tool handles the request, call `dsers__find_feature_entry` with English keywords, explain the matching page, and give its link. If nothing matches, say so.
+When no DSers tool handles the request, call `dsers__find_feature_entry` with English keywords, because the tool searches only in English, then explain the matching page in the user's language and give its link. If nothing matches, say so.
 
 ## Guardrails
 

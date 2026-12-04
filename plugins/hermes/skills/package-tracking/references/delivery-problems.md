@@ -30,7 +30,7 @@ From DSers: the order date, when the supplier shipped, the tracking events (`mcp
 
 1. Ask the customer for photos of the item, the packaging, and the shipping label.
 2. Agree on a fix with the customer: a replacement, a partial refund if they keep the item, or a full refund. Compare the cost of return shipping with the item's cost before asking for the item back.
-3. Use the photos to open a dispute with the supplier within its protection period.
+3. Use the photos to open a dispute with the supplier within its protection period. Before sending the shipping label photo, cover the customer's name, address, and phone number, and leave the tracking number readable.
 4. If the same product keeps arriving wrong or damaged, suggest changing supplier with the supplier-mapping skill.
 
 ## PayPal "item not received", but tracking shows delivered
