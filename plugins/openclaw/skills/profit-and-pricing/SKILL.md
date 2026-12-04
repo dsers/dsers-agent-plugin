@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires the DSers MCP server (https://ai.dsers.com/mcp/openclaw) and a DSers plan that includes MCP Connection. Some rule types need a plan that includes them."
 metadata:
   author: DSers
-  version: "0.1.6"
+  version: "0.1.7"
 ---
 
 # Profit and pricing
