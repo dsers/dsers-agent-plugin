@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires the DSers MCP server (https://ai.dsers.com/mcp/hermes) and a DSers plan that includes MCP Connection."
 metadata:
   author: DSers
-  version: "0.1.4"
+  version: "0.1.5"
 ---
 
 # Listing editing
@@ -91,7 +91,7 @@ These tools edit only the Import List. For a published product, give the new tex
 
 ## Guardrails
 
-- Never add a material, measurement, certification, or claim the facts do not support.
+- Never add a material, measurement, certification, or claim the facts do not support. This includes qualities and effects the supplier does not state, such as "lightweight", "breathable", "comfortable", "durable", or "keeps you cool": leave them out or ask the user.
 - Do not translate on save; DSers saves the text you give it. When the user wants another language, write the translation and save that.
 - Show each title and description exactly as it will be saved.
 

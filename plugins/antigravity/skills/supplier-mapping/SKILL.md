@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires the DSers MCP server (https://ai.dsers.com/mcp/antigravity) and a DSers plan that includes MCP Connection. AI Mapping uses AI Credits."
 metadata:
   author: DSers
-  version: "0.1.7"
+  version: "0.1.8"
 ---
 
 # Supplier mapping
@@ -61,10 +61,10 @@ Mapping a product
 ```
 
 1. Read the product with `get_managed_store_product` and its mapping with `get_store_product_mapping`.
-2. Get the supplier product: one the user names (a link or ID), or candidates from `search_supplier_products` by keyword or image link. For a replacement, compare cost, shipping cost and time to the store's main countries, stock, and rating against the current supplier.
-3. Read the supplier's variants with `get_supplier_product` and match each store variant to exactly one supplier variant by its options (color, size, and so on), checked against images. Names alone are not enough. List every store variant with no match and ask the user.
-4. Preview a table: store variant → current supplier variant → new supplier variant, with each new cost. Say what the change affects: future orders, and existing unplaced orders that allow mapping updates. If prices depend on supplier cost, say they may change with the pricing rule.
-5. Save with `apply_product_mapping`, then read the mapping again and report what was saved, what was not, and why.
+2. Get the supplier product: one the user names (a link or ID), or candidates from `search_ai_mapping_candidates` (look-alikes by image) or `search_supplier_products` (keyword or image link). For a replacement, check each candidate is the same product, then compare how many store variants it covers, cost, shipping cost and time to the store's main countries, stock, and rating against the current supplier.
+3. Read the supplier's variants with `get_supplier_product` and match each store variant to exactly one supplier variant by its options (color, size, and so on), checked against images, following [references/matching-variants.md](references/matching-variants.md). Names alone are not enough. List every store variant that has no match, and every one that is unclear with the supplier variants that could fit, and ask the user.
+4. Preview a table: store variant → current supplier variant → new supplier variant with its variant ID, and each new cost. Say what the change affects: future orders, and existing unplaced orders that allow mapping updates. If prices depend on supplier cost, say they may change with the pricing rule.
+5. Save with `apply_product_mapping`, using the variant IDs from the preview, then read the mapping again and report what was saved, what was not, and why.
 
 Choose the mapping type with [references/mapping-types.md](references/mapping-types.md): Basic for one supplier with an optional backup, Advanced for suppliers by country or bundle quantities.
 
@@ -99,4 +99,5 @@ Read the product with `get_managed_store_product`, show each variant's current a
 ## References
 
 - [references/mapping-types.md](references/mapping-types.md): Basic and Advanced mapping, backup suppliers, country rules, bundles, and how changes reach orders.
+- [references/matching-variants.md](references/matching-variants.md): choosing the replacement product, pairing options, and which value pairs are the same, different, or need the user.
 - [references/working-with-dsers.md](references/working-with-dsers.md): connecting DSers, errors, tasks, stores and currencies.

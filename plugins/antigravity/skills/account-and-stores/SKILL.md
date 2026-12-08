@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires the DSers MCP server (https://ai.dsers.com/mcp/antigravity) and a DSers plan that includes MCP Connection."
 metadata:
   author: DSers
-  version: "0.1.7"
+  version: "0.1.8"
 ---
 
 # Account and stores
