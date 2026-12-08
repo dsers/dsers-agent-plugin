@@ -18,7 +18,7 @@ From the user, or as a labeled estimate:
 
 ## The comparison table
 
-One row per candidate: supplier platform, product (as a link), unit cost, shipping method, shipping cost, delivery time, landed cost, stock, rating or orders, margin at the user's price. Mark values DSers did not return as unknown. Keep every amount in its currency; do not convert unless DSers returned a converted amount.
+One row per candidate: supplier platform, product (as a link only when DSers returned its URL; never build a URL from an ID), unit cost, shipping method, shipping cost, delivery time, landed cost, stock, rating or orders, margin at the user's price. Mark values DSers did not return as unknown. Keep every amount in its currency; do not convert unless DSers returned a converted amount.
 
 Below the table, recommend one candidate with the reason and the trade-off, for example "cheapest landed cost, but about a week slower than B". Name a backup with matching variants, so the product can keep selling if the first one runs out; the supplier-mapping skill can set it as a backup supplier after the product is in the store.
 

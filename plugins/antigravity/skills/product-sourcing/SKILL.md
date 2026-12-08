@@ -1,11 +1,11 @@
 ---
 name: product-sourcing
-description: "Finds products and suppliers for a dropshipping seller with live DSers supplier data across the supplier platforms connected to DSers, such as AliExpress, 1688, Alibaba.com, and the DSers Verified Agent Network: product ideas from curated collections, search by keyword or image link with filters like ship-from country, delivery time, and price, supplier comparison on cost, stock, shipping cost and time to the seller's market, ratings, and landed cost and margin, then adding the chosen products to the DSers Import List. Use when the user asks what to sell, wants a supplier for a product or an image, wants to compare suppliers or shipping options, or wants products imported into DSers. Not for replacing the supplier of a product already in the store (supplier-mapping) or editing imported products (listing-editing)."
+description: "Finds products and suppliers for a dropshipping seller with live DSers supplier data across the supplier platforms connected to DSers, such as AliExpress, 1688, Alibaba.com, and the DSers Verified Agent Network: product ideas from curated collections and featured TikTok ads, search by keyword or image link with filters like ship-from country, delivery time, and price, supplier comparison on cost, stock, shipping cost and time to the seller's market, ratings, and landed cost and margin, then adding the chosen products to the DSers Import List. Use when the user asks what to sell or what is trending on TikTok, wants a supplier for a product or an image, wants to compare suppliers or shipping options, or wants products imported into DSers. Not for replacing the supplier of a product already in the store (supplier-mapping) or editing imported products (listing-editing)."
 license: MIT
 compatibility: "Requires the DSers MCP server (https://ai.dsers.com/mcp/antigravity) and a DSers plan that includes MCP Connection."
 metadata:
   author: DSers
-  version: "0.1.7"
+  version: "0.1.8"
 ---
 
 # Product sourcing
@@ -27,10 +27,12 @@ From "what should I sell?" to a shortlist of suppliers with real costs, and the 
 | Step | Tool | Use |
 |---|---|---|
 | Ideas | `list_featured_product_collections` | Curated themes when the user has no product in mind |
+| TikTok ads | `search_tiktok_ads` | Featured TikTok ads by keyword, country, or industry, with links, descriptions, and engagement |
 | Filters | `list_supplier_search_filters` | Turn "ships from the US", "under $10", a category, or a carrier into search values |
 | Search | `search_supplier_products` | Supplier products by keyword or public image link |
-| Detail | `get_supplier_product` | Variants, stock, prices, availability for a destination |
-| Shipping | `list_supplier_product_shipping_methods_and_cost` | Shipping methods, cost, and time to a country |
+| Detail | `get_supplier_product`, `batch_get_supplier_products` | Variants, stock, prices, availability for a destination; the batch tool reads up to 10 products from one supplier platform |
+| Shipping | `list_supplier_product_shipping_methods_and_cost`, `batch_quote_supplier_freight` | Shipping methods, cost, and time to a country; the batch tool quotes up to 10 products for one destination |
+| Detail and shipping | `get_supplier_product_with_freight` | One product's detail and freight quotes to a destination in one call |
 | Countries | `list_supported_countries`, `list_platform_shipping_methods` | Country codes; carriers a supplier platform offers to a country |
 | Import | `create_pre_publish_products` | Add 1–10 chosen products to the Import List |
 | Context | `list_stores` | Connected supplier platforms and accounts |
@@ -48,7 +50,8 @@ Ask only for what changes the results, and use defaults for the rest:
 ### "What should I sell?"
 
 1. `list_featured_product_collections`. These are curated themes, not a sales ranking; present them that way.
-2. When the user picks a theme or a direction, search it (next workflow). A list of themes alone does not answer the question; end with real products.
+2. For what is being advertised on TikTok, `search_tiktok_ads` by keyword, country, or industry. Show the ads as research evidence: link, description, likes and other engagement DSers returned. They are not sales figures and not supplier listings. The tool starts from a default likes range; other ranges can depend on the user's DSers plan, and when DSers returns a plan limit, report its message and continue with the range that is available.
+3. When the user picks a theme, an ad, or a direction, search suppliers for it (next workflow). A list of themes or ads alone does not answer the question; end with real products.
 
 ### Find and compare suppliers
 
@@ -64,8 +67,8 @@ Sourcing
 
 1. If the user gave conditions such as ship-from, delivery time, or a category, get their values from `list_supplier_search_filters`.
 2. `search_supplier_products`. Results echo which filters took effect; say which ones did not apply. If one supplier platform fails and others answer, show what came back and name the gap.
-3. Pick 3 to 5 candidates that match the product and limits. Read each with `get_supplier_product` for the market country: variants, stock per variant, price, and whether it can ship there.
-4. `list_supplier_product_shipping_methods_and_cost` for each to the market country, for the variant the seller would sell most.
+3. Pick 3 to 5 candidates that match the product and limits. Read them for the market country with `batch_get_supplier_products` (up to 10 products from one supplier platform per call), or `get_supplier_product` for one: variants, stock per variant, price, and whether it can ship there.
+4. Get shipping to the market country for the variant the seller would sell most: `batch_quote_supplier_freight` for the shortlist (up to 10 products, one destination), or `list_supplier_product_shipping_methods_and_cost` for one product. When only one product is in question, `get_supplier_product_with_freight` returns its detail and freight together. An empty quote list means DSers returned no quote, not free shipping.
 5. Compare with [references/comparing-suppliers.md](references/comparing-suppliers.md) and recommend one, with a backup.
 6. Offer to add the chosen products to the Import List (next workflow).
 
@@ -82,6 +85,7 @@ The Import List is where products wait in DSers to be edited and priced before t
 
 - Compare only values DSers returned, in one currency. Mark missing values as unknown; do not fill them from memory or the web.
 - A supplier quote does not include shipping. Never present it as landed cost.
+- A TikTok ad shows what is being advertised and how people reacted to it, not what sells or what a supplier charges. Search suppliers before recommending a product from an ad.
 - Stock of zero on a variant means that variant is out of stock, not that the product is gone. "Not available" for a country means it cannot ship there; try another destination before ruling it out.
 - Point out products that need extra care before selling: children's products, batteries, liquids, powders, magnets, and branded goods; see [references/rules.md](references/rules.md).
 

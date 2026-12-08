@@ -43,8 +43,8 @@ Work from the product facts: the supplier title, description, specifications, im
 
 **Description**:
 
-1. One or two sentences on the main benefit.
-2. Bullet points that turn each feature into what it does for the customer.
+1. One or two sentences on what the product is and its main use, taken from the facts.
+2. Bullet points for the features the facts state. Add what a feature does for the customer only when the facts say it; otherwise list the feature on its own.
 3. Specifications: size, material, weight, and variants.
 4. What is in the box.
 5. Care, sizing, compatibility, or usage notes where relevant.
